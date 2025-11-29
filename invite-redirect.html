@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opening StopIn...</title>
+</head>
+<body>
+
+<p>Opening StopIn...</p>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const groupId = params.get("groupId");
+const token = params.get("token");
+
+// Try to open the app using the custom scheme
+if (groupId && token) {
+    window.location = `stopin://invite?groupId=${groupId}&token=${token}`;
+}
+
+// After 1.5 sec, show a fallback link
+setTimeout(() => {
+    document.body.innerHTML = `
+        <h2>Open in StopIn App</h2>
+        <a style="font-size:20px;" href="stopin://invite?groupId=${groupId}&token=${token}">
+            Tap here to open
+        </a>
+    `;
+}, 1500);
+</script>
+
+</body>
+</html>
